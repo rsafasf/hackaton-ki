@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <actionSubtype>ScreenAction</actionSubtype>
+    <description>Tags each element of the import again with the context values (Country, Channel, Customer, Product, Brand) whose current definitions apply to it. Processed and Cancelled elements are left as they are.</description>
+    <label>Recalculate Contexts</label>
+    <lightningWebComponent>kiContextRecalc</lightningWebComponent>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>LightningWebComponent</type>
+</QuickAction>

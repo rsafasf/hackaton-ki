@@ -1,0 +1,137 @@
+<template>
+    <template if:true={hasItems}>
+        <div class="aiko-progress-list slds-var-m-top_small">
+            <!-- Completion summary ring (terminal only) — mirrors the mockup "completed" panel -->
+            <template if:true={showCompletionSummary}>
+                <div class="aiko-summary slds-grid slds-grid_vertical-align-center slds-var-p-around_small slds-var-m-bottom_small">
+                    <div class="aiko-ring" style={ringStyle}>
+                        <span class="aiko-ring_face">{ringLabel}</span>
+                    </div>
+                    <div class="slds-grid slds-grid_vertical slds-var-m-left_medium">
+                        <strong class="slds-text-body_regular">{completionHeadline}</strong>
+                        <span class="slds-text-body_small slds-text-color_weak">{completionSubtext}</span>
+                    </div>
+                </div>
+            </template>
+
+            <!-- Per-item rows -->
+            <ul class="aiko-rows" role="list">
+                <template for:each={displayItems} for:item="item">
+                    <li key={item.key} class="aiko-item-row slds-grid slds-grid_vertical-align-center">
+                        <!-- Thumbnail / type chip (fixed-size column keeps every row aligned).
+                             The type icon is always rendered as an underlay; a live thumbnail (when
+                             present) overlays it. If that thumbnail 404s — e.g. the image was cleaned
+                             up post-completion so its rendition URL is stale — the img hides and the
+                             icon shows through, so a row is never left with an empty box. -->
+                        <div class={item.thumbClass}>
+                            <lightning-icon
+                                icon-name={item.thumbIconName}
+                                size="x-small"
+                                alternative-text={item.thumbAltText}></lightning-icon>
+                            <template if:true={item.hasThumbnail}>
+                                <img
+                                    class="aiko-thumb_overlay"
+                                    src={item.thumbnailUrl}
+                                    data-fallback={item.thumbnailFallbackUrl}
+                                    alt={item.fullName}
+                                    onerror={handleThumbnailError} />
+                            </template>
+                        </div>
+
+                        <!-- Name + sub-meta + confidence -->
+                        <div class="aiko-item-meta slds-col slds-grow">
+                            <p class="aiko-item-name slds-truncate" title={item.fullName}>{item.displayName}</p>
+                            <div class="slds-grid slds-grid_vertical-align-center aiko-item-submeta">
+                                <span class="slds-text-body_small slds-text-color_weak slds-var-m-right_x-small">{item.subMeta}</span>
+                                <template if:true={item.showConfidence}>
+                                    <span class={item.confidenceBadgeClass} title={item.confidenceTitle}>{item.confidenceLabel}</span>
+                                </template>
+                                <template if:true={item.showNotReported}>
+                                    <span
+                                        class="aiko-badge aiko-badge_unverified"
+                                        title="The model didn't return a confidence score for this extraction — it may not have followed the structured format. Worth a quick review before publishing.">unverified</span>
+                                </template>
+                            </div>
+                        </div>
+
+                        <!-- Status pill (✓ Done / ⟳ Processing / ✕ Failed / Queued) -->
+                        <div class="aiko-item-status">
+                            <span class={item.statusPillClass}>
+                                <template if:true={item.statusGlyph}>
+                                    <span
+                                        class="aiko-pill_glyph"
+                                        data-processing={item.isProcessing}
+                                        aria-hidden="true">{item.statusGlyph}</span>
+                                </template>
+                                <span>{item.statusLabel}</span>
+                            </span>
+                        </div>
+                    </li>
+                </template>
+            </ul>
+
+            <!-- Failure list + Retry (#2) -->
+            <template if:true={showRetry}>
+                <div class="aiko-failure-panel slds-var-m-top_small slds-var-p-around_small">
+                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-var-m-bottom_x-small">
+                        <div class="slds-grid slds-grid_vertical-align-center">
+                            <lightning-icon
+                                icon-name="utility:error"
+                                size="x-small"
+                                variant="error"
+                                class="slds-var-m-right_x-small"></lightning-icon>
+                            <h4 class="aiko-panel-title">{failureSummaryLabel}</h4>
+                        </div>
+                        <lightning-button
+                            label={retryButtonLabel}
+                            icon-name="utility:refresh"
+                            variant="destructive"
+                            onclick={handleRetry}>
+                        </lightning-button>
+                    </div>
+                    <ul class="aiko-panel-list">
+                        <template for:each={failedItems} for:item="failed">
+                            <li key={failed.key} class="aiko-panel-row slds-grid slds-grid_vertical">
+                                <span class="aiko-item-name slds-truncate" title={failed.fullName}>{failed.displayName}</span>
+                                <template if:true={failed.errorReason}>
+                                    <span class="slds-text-body_small aiko-failure-reason">{failed.errorReason}</span>
+                                </template>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+
+            <!-- Needs-review queue (low-confidence Done items) (#5) -->
+            <template if:true={hasLowConfidence}>
+                <div class="aiko-review-panel slds-var-m-top_small slds-var-p-around_small">
+                    <div class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_x-small">
+                        <lightning-icon
+                            icon-name="utility:warning"
+                            size="x-small"
+                            variant="warning"
+                            class="slds-var-m-right_x-small"></lightning-icon>
+                        <h4 class="aiko-panel-title">{needsReviewLabel}</h4>
+                    </div>
+                    <p class="slds-text-body_small slds-text-color_weak slds-var-m-bottom_x-small">
+                        These extractions have low confidence. Open the editor to review and refine them.
+                    </p>
+                    <ul class="aiko-panel-list">
+                        <template for:each={lowConfidenceItems} for:item="review">
+                            <li key={review.key} class="aiko-panel-row">
+                                <button
+                                    type="button"
+                                    class="aiko-review-link slds-button slds-button_reset"
+                                    data-id={review.contentDocId}
+                                    data-name={review.fullName}
+                                    onclick={handleReviewItem}>
+                                    {review.displayName} — {review.confidenceLabel}
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

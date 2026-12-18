@@ -1,0 +1,4 @@
+# Standard ignores
+.forceignore
+**/node_modules
+**/.git

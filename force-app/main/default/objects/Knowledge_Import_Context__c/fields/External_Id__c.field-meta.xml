@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>External_Id__c</fullName>
+    <description>Stable key for moving context values between orgs (upsert by External Id).</description>
+    <externalId>true</externalId>
+    <inlineHelpText>Stable key used to move configuration between orgs.</inlineHelpText>
+    <label>External Id</label>
+    <caseSensitive>false</caseSensitive>
+    <length>40</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

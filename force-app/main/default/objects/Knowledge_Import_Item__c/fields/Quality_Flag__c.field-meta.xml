@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quality_Flag__c</fullName>
+    <description>Red flag and verdict when the quality check found an issue on the element (Minor issues or Fail); blank when it passed or was not checked. The finding is in Quality Notes and in Comment.</description>
+    <externalId>false</externalId>
+    <formula>IF(OR(ISPICKVAL(Quality_Verdict__c, &quot;Fail&quot;), ISPICKVAL(Quality_Verdict__c, &quot;Minor issues&quot;)), IMAGE(&quot;/img/samples/flag_red.gif&quot;, &quot;Quality issue&quot;, 16, 16) &amp; &quot; &quot; &amp; TEXT(Quality_Verdict__c), &quot;&quot;)</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>Red flag: the independent quality check found an issue on this element. See Quality Notes or Comment for what to review.</inlineHelpText>
+    <label>Quality Alert</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

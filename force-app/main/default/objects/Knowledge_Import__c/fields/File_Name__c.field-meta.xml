@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>File_Name__c</fullName>
+    <description>Name of the imported file (PDF, PPTX, HTML or image).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Name of the imported file (PDF, PPTX, HTML or image). The file itself is in the Files list.</inlineHelpText>
+    <label>File Name</label>
+    <length>255</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

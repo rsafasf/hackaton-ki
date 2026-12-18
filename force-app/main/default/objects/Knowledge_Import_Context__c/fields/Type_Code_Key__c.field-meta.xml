@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Type_Code_Key__c</fullName>
+    <description>Context Type:Code, set by KnowledgeImportContextTrigger: makes a code unique within its type.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Set automatically: keeps each code unique within its Context Type.</inlineHelpText>
+    <label>Type Code Key</label>
+    <caseSensitive>false</caseSensitive>
+    <length>81</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>true</unique>
+</CustomField>

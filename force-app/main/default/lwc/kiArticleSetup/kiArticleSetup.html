@@ -1,0 +1,54 @@
+<template>
+    <div class="page slds-card slds-p-around_medium">
+    <h1 class="slds-text-heading_medium slds-m-bottom_small">{L.pageTitle}</h1>
+    <template lwc:if={loading}><lightning-spinner alternative-text={L.loading} size="small"></lightning-spinner></template>
+    <template lwc:if={error}><div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">{error}</div></template>
+    <template lwc:if={notAvailable}>
+        <div class="slds-notify slds-notify_alert slds-alert_warning" role="alert">{L.notEnabled}</div>
+    </template>
+    <template lwc:if={available}>
+        <div class="intro">
+            <p>{introText}</p>
+            <template lwc:if={usingDefault}><p class="sub">{L.defaultNote}</p></template>
+        </div>
+        <article class="slds-card">
+            <div class="slds-card__header slds-grid slds-grid_vertical-align-center">
+                <h2 class="slds-card__header-title slds-col">{L.cardTitle}</h2>
+                <lightning-button label={L.resetDefault} onclick={handleDefault} disabled={saving} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button label={L.revert} onclick={handleRevert} disabled={saveDisabled} class="slds-m-right_x-small"></lightning-button>
+                <lightning-button variant="brand" label={L.save} onclick={handleSave} disabled={saveDisabled}></lightning-button>
+            </div>
+            <div class="slds-card__body slds-card__body_inner">
+                <div class="settings">
+                    <lightning-combobox label={L.recordType} value={recordType} options={recordTypeOptions} onchange={handleRecordType} field-level-help={L.recordTypeHelp}></lightning-combobox>
+                    <lightning-combobox label={L.language} value={language} options={languageOptions} onchange={handleLanguage} field-level-help={L.languageHelp}></lightning-combobox>
+                </div>
+                <table class="rows">
+                    <thead>
+                        <tr><th>{L.source}</th><th></th><th>{targetHeader}</th><th></th></tr>
+                    </thead>
+                    <tbody>
+                        <template for:each={rowViews} for:item="r">
+                            <tr key={r.key}>
+                                <td>
+                                    <lightning-combobox label={L.source} variant="label-hidden" value={r.source} options={sourceOptions} data-index={r.index} data-field="source" onchange={handleRow}></lightning-combobox>
+                                </td>
+                                <td class="arrow">→</td>
+                                <td>
+                                    <lightning-combobox label={targetHeader} variant="label-hidden" value={r.target} options={targetOptions} data-index={r.index} data-field="target" onchange={handleRow}></lightning-combobox>
+                                    <div class="type">{r.typeText}</div>
+                                </td>
+                                <td class="act">
+                                    <lightning-button-icon icon-name="utility:delete" alternative-text={L.remove} variant="bare" data-index={r.index} onclick={handleRemove}></lightning-button-icon>
+                                </td>
+                            </tr>
+                        </template>
+                    </tbody>
+                </table>
+                <lightning-button label={L.addRow} icon-name="utility:add" onclick={handleAdd}></lightning-button>
+                <p class="sub slds-m-top_small">{L.rulesHint}</p>
+            </div>
+        </article>
+    </template>
+    </div>
+</template>

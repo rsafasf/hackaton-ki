@@ -1,0 +1,40 @@
+<template>
+    <template if:true={hasStages}>
+        <div class="aiko-stepper-wrap slds-var-m-top_x-small slds-var-m-bottom_small">
+            <!-- Stepper: one node per stage, each followed by a connector line (except the last).
+                 The active node's label is emphasized; done nodes show a check, todo nodes a number. -->
+            <ul class="aiko-stepper" role="list">
+                <template for:each={displayStages} for:item="stage">
+                    <li key={stage.key} class="aiko-step-cell">
+                        <div class={stage.nodeClass}>
+                            <span class={stage.iconClass} aria-hidden="true">{stage.glyph}</span>
+                            <span class="aiko-step-label">{stage.label}</span>
+                            <span class="slds-assistive-text">{stage.label} — {stage.assistiveStatus}</span>
+                        </div>
+                        <template if:false={stage.isLast}>
+                            <span class={stage.lineClass} aria-hidden="true"></span>
+                        </template>
+                    </li>
+                </template>
+            </ul>
+
+            <!-- Detail card: live stage headline, elapsed clock, indeterminate/solid bar, sub-line. -->
+            <template if:true={showDetail}>
+                <div class="aiko-step-detail slds-var-p-around_small slds-var-m-top_x-small">
+                    <div class="slds-grid slds-grid_align-spread slds-grid_vertical-align-center slds-var-m-bottom_xx-small">
+                        <strong class="aiko-step-detail-title">{activeTitle}</strong>
+                        <span class="slds-text-body_small slds-text-color_weak aiko-step-elapsed">{elapsedLabel}</span>
+                    </div>
+                    <div class="aiko-bar">
+                        <span class={barFillClass}></span>
+                    </div>
+                    <template if:true={activeDetail}>
+                        <p class="slds-text-body_small slds-text-color_weak aiko-step-detail-sub slds-var-m-top_xx-small">
+                            {activeDetail}
+                        </p>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </template>
+</template>

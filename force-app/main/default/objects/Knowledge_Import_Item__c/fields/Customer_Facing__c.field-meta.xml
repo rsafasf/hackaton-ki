@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Facing__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>ticked when the element has Customer Facing Content (content that can be shared with customers); unticked for internal knowledge only. Set by the import from the customer content.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Ticked: the element has Customer Facing Content that can be shared with customers. Description always holds the internal knowledge.</inlineHelpText>
+    <label>Customer Facing</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Customer_Facing_Content__c</fullName>
+    <description>the version of the article that can be shared with customers (rich text): facts, conditions and per-market differences, written for the client, with no internal tools, accounts, escalation paths or advisor steps. The internal knowledge stays in Description.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Knowledge only: what can be told or sent to a customer, written for the client. No internal tools, steps or escalation paths: those are in Description (internal knowledge).</inlineHelpText>
+    <label>Customer Facing Content</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>20</visibleLines>
+</CustomField>

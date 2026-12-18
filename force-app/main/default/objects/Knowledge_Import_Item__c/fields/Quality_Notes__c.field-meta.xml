@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quality_Notes__c</fullName>
+    <description>The quality check findings (rich text), grouped by kind: Contradictions, Wrong statements, Ambiguities, Missing details and Possibly outdated (each with its pages), then what the check added to complete the content. The Comment only carries a one-line alert pointing here.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>What the independent AI check found against the source pages, grouped by kind: contradictions, wrong statements, ambiguities, missing details, possibly outdated pages, and what it added to complete the content.</inlineHelpText>
+    <label>Quality Notes</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>15</visibleLines>
+</CustomField>

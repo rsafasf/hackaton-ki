@@ -1,0 +1,53 @@
+<template>
+    <lightning-quick-action-panel header={L.title}>
+        <template lwc:if={loading}>
+            <lightning-spinner alternative-text={L.title} size="small"></lightning-spinner>
+        </template>
+        <template lwc:if={error}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">{error}</div>
+        </template>
+        <template lwc:if={noItems}>
+            <p class="slds-text-color_weak">{L.none}</p>
+        </template>
+        <template lwc:if={hasItems}>
+            <p class="slds-m-bottom_small">{intro}</p>
+            <p class="slds-m-bottom_small slds-text-title_bold">{countText}</p>
+        </template>
+        <template lwc:if={running}>
+            <p class="slds-m-bottom_x-small">{progressText}</p>
+            <lightning-progress-bar value={progress} size="medium" class="slds-m-bottom_small"></lightning-progress-bar>
+        </template>
+        <template lwc:if={doneText}>
+            <div class="slds-notify slds-notify_alert slds-alert_info slds-m-bottom_small" role="status">{doneText}</div>
+        </template>
+        <template lwc:if={showResults}>
+            <ul class="slds-has-dividers_bottom-space">
+                <template for:each={results} for:item="r">
+                    <li key={r.key} class="slds-item">
+                        <span class={r.cls}>{r.label}</span>
+                        <span class="slds-m-left_x-small">{r.name}</span>
+                        <template lwc:if={r.detail}>
+                            <p class="slds-text-color_error slds-text-body_small">{r.detail}</p>
+                        </template>
+                        <template for:each={r.articles} for:item="a">
+                            <p key={a.key} class="slds-text-body_small slds-m-left_medium">
+                                <a href={a.url} target="_blank">{a.title}</a>
+                            </p>
+                        </template>
+                    </li>
+                </template>
+            </ul>
+        </template>
+        <div slot="footer">
+            <template lwc:if={running}>
+                <lightning-button label={L.stop} onclick={handleStop}></lightning-button>
+            </template>
+            <template lwc:else>
+                <lightning-button label={closeLabel} onclick={handleClose}></lightning-button>
+                <template lwc:if={canStart}>
+                    <lightning-button variant="brand" label={L.start} onclick={handleStart} class="slds-m-left_x-small"></lightning-button>
+                </template>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+</template>

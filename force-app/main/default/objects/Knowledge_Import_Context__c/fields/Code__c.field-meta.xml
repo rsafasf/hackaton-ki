@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Code__c</fullName>
+    <description>Short stable code stored on the elements (e.g. FR, ONLINE). Unique within a Context Type.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Short code stored on the elements, e.g. FR or ONLINE: letters, digits, - and _ only. Don't change it once elements use it.</inlineHelpText>
+    <label>Code</label>
+    <length>40</length>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

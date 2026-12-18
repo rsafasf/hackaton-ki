@@ -1,0 +1,150 @@
+<template>
+    <template if:true={shouldShowComponent}>
+        <!-- Match the modal's exact structure, without the modal wrapper -->
+        <div class="aiko-modal__container aiko-inline-container">
+            <header class="slds-modal__header aiko-modal__header aiko-modal__header--sleek">
+                <div class="aiko-modal__topbar">
+                    <h2 class="aiko-modal__title aiko-modal__title--sleek">{titleText}</h2>
+                    <div class="aiko-modal__controls">
+                        <template if:true={shouldShowToggleButtons}>
+                            <div class="aiko-toggle-bar">
+                                <template if:true={shouldShowImageToggle}>
+                                    <button class={imageToggleClass} data-type="IMAGE" onclick={handleTypeToggle} aria-label="Toggle Images view">{imageToggleLabel}</button>
+                                </template>
+                                <template if:true={shouldShowPdfToggle}>
+                                    <button class={pdfToggleClass} data-type="PDF" onclick={handleTypeToggle} aria-label="Toggle PDFs view">{pdfToggleLabel}</button>
+                                </template>
+                            </div>
+                        </template>
+                        <input class="aiko-filter-input" type="text" placeholder="Filter files..." value={filterText} oninput={handleFilterInput} aria-label="Filter files by name" />
+                    </div>
+                </div>
+                <div class="aiko-selectall-bar">
+                    <div class="slds-form-element">
+                        <div class="slds-form-element__control">
+                            <div class="slds-checkbox">
+                                <input type="checkbox" 
+                                       name="selectAll" 
+                                       id="selectAllType" 
+                                       value="selectAll" 
+                                       checked={selectAllChecked} 
+                                       onchange={handleSelectAllType}
+                                       data-indeterminate={selectAllIndeterminate} />
+                                <label class="slds-checkbox__label" for="selectAllType">
+                                    <span class="slds-checkbox_faux"></span>
+                                    <span class="slds-form-element__label">{selectAllLabel}</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="aiko-modal__content">
+                <template if:true={hasFilteredFiles}>
+                    <div class="aiko-card-grid aiko-card-grid--5col">
+                        <template for:each={filteredFiles} for:item="file">
+                            <div key={file.id} class={file.cardClass} onclick={handleCardClick} data-file-id={file.id} tabindex="0" role="option" aria-selected={file.selected} aria-label={file.accessibleLabel}>
+                                
+                                <!-- Selection Checkbox - SLDS Structure -->
+                                <div class="aiko-card__checkbox-container">
+                                    <div class="slds-form-element">
+                                        <div class="slds-form-element__control">
+                                            <div class="slds-checkbox">
+                                                <input type="checkbox" 
+                                                       name={file.id} 
+                                                       id={file.checkboxId} 
+                                                       value={file.id} 
+                                                       checked={file.selected}
+                                                       onchange={handleCheckboxChange}
+                                                       data-file-id={file.id} />
+                                                <label class="slds-checkbox__label" for={file.checkboxId}>
+                                                    <span class="slds-checkbox_faux"></span>
+                                                    <span class="slds-assistive-text">Select {file.name}</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Thumbnail Container with Type Badge -->
+                                <div class="aiko-card__thumb-container">
+                                    <!-- Type Badge -->
+                                    <div class="aiko-card__type-badge">{file.typeBadge}</div>
+                                    
+                                    <!-- Image Thumbnail -->
+                                    <template if:true={file.isImage}>
+                                        <button class="aiko-card__thumb-btn" data-url={file.thumbnailUrl} onclick={handleThumbnailClick} title="View full image" tabindex="0" aria-label={file.thumbnailLabel}>
+                                            <div class="aiko-card__thumb-wrapper">
+                                                <img 
+                                                    data-src={file.thumbnailUrl} 
+                                                    alt={file.imageAlt} 
+                                                    class="aiko-card__thumb lazy-image" 
+                                                    onload={handleImageLoad}
+                                                    onerror={handleImageError}
+                                                    loading="lazy" />
+                                                <div class="image-placeholder">
+                                                    <lightning-icon icon-name="utility:image" size="small" class="placeholder-icon"></lightning-icon>
+                                                </div>
+                                                <div class="image-loading">
+                                                    <lightning-spinner size="x-small" alternative-text="Loading image"></lightning-spinner>
+                                                </div>
+                                            </div>
+                                        </button>
+                                    </template>
+                                    
+                                    <!-- PDF Icon -->
+                                    <template if:true={file.isPdf}>
+                                        <div class="aiko-card__thumb-wrapper">
+                                            <svg class="aiko-card__pdficon" width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <rect width="64" height="64" rx="12" fill="#f8f9fa"/>
+                                                <path d="M16 12C16 10.8954 16.8954 10 18 10H38.8284C39.393 10 39.9341 10.2107 40.3431 10.5858L50.4142 20.6569C50.7893 21.0659 51 21.607 51 22.1716V52C51 53.1046 50.1046 54 49 54H18C16.8954 54 16 53.1046 16 52V12Z" stroke="#E53935" stroke-width="2"/>
+                                                <rect x="24" y="32" width="16" height="2" rx="1" fill="#E53935"/>
+                                                <rect x="24" y="36" width="10" height="2" rx="1" fill="#E53935"/>
+                                                <rect x="24" y="40" width="12" height="2" rx="1" fill="#E53935"/>
+                                            </svg>
+                                        </div>
+                                    </template>
+                                </div>
+                                
+                                <!-- File Info -->
+                                <div class="aiko-card__info">
+                                    <div class="aiko-card__name" title={file.name}>{file.smartTruncatedName}</div>
+                                    <div class="aiko-card__metadata">{file.size}</div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+                <template if:false={hasFilteredFiles}>
+                    <div class="aiko-empty-state enhanced-empty-state">
+                        <div class="empty-state-content">
+                            <lightning-icon icon-name="utility:search" size="large" class="empty-state-icon"></lightning-icon>
+                            <h3 class="empty-state-title">No files found</h3>
+                            <p class="empty-state-description">
+                                {emptyStateMessage}
+                            </p>
+                            <template if:true={showClearFiltersAction}>
+                                <lightning-button
+                                    label="Clear Filters"
+                                    variant="neutral"
+                                    onclick={handleClearFilters}
+                                    class="slds-var-m-top_small">
+                                </lightning-button>
+                            </template>
+                        </div>
+                    </div>
+                </template>
+            </div>
+            <footer class="slds-modal__footer aiko-modal__footer">
+                <lightning-button label="Cancel" variant="neutral" onclick={handleCancel} class="aiko-footer__cancel"></lightning-button>
+                <div class="aiko-footer__primary-section">
+                    <template if:false={hasSelectedFiles}>
+                        <span class="aiko-footer__helper-text">Select at least one file</span>
+                    </template>
+                    <lightning-button label="Extract" variant="brand" onclick={handleConfirm} disabled={isConfirmDisabled} class="aiko-footer__confirm"></lightning-button>
+                </div>
+            </footer>
+        </div>
+    </template>
+</template>

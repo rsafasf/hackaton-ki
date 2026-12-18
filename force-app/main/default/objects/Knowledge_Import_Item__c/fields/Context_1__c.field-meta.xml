@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Context_1__c</fullName>
+    <description>Context 1 (Country): codes of the active Country values of Knowledge_Import_Context__c the Knowledge element applies to, separated by ;. Blank = not restricted.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Countries the element applies to: codes of Country contexts (e.g. FR;UK). Blank: every country.</inlineHelpText>
+    <label>Country</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Code_Format</fullName>
+    <active>true</active>
+    <description>Codes are stored on elements separated by ;: only letters, digits, - and _ are allowed.</description>
+    <errorConditionFormula>NOT(REGEX(Code__c, &quot;[A-Za-z0-9_-]+&quot;))</errorConditionFormula>
+    <errorDisplayField>Code__c</errorDisplayField>
+    <errorMessage>Use only letters, digits, - and _ in the code.</errorMessage>
+</ValidationRule>

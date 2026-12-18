@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Typical_Question__c</fullName>
+    <description>The questions a customer or rep would typically ask that this Knowledge article answers, one per line (3 to 5).</description>
+    <externalId>false</externalId>
+    <inlineHelpText>3 to 5 ways a customer or user would ask for this information, one question per line (Knowledge elements only).</inlineHelpText>
+    <label>Typical Questions</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quality_Verdict__c</fullName>
+    <description>Verdict of the LLM-as-a-judge check of the element against its source pages.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Verdict of the independent AI check of this element against its source pages: Fail for a contradiction or a wrong statement, Minor issues for an ambiguous or missing detail, else Pass. See Quality Notes.</inlineHelpText>
+    <label>Quality Verdict</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Pass</fullName>
+                <default>false</default>
+                <label>Pass</label>
+            </value>
+            <value>
+                <fullName>Minor issues</fullName>
+                <default>false</default>
+                <label>Minor issues</label>
+            </value>
+            <value>
+                <fullName>Fail</fullName>
+                <default>false</default>
+                <label>Fail</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

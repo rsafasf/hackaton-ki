@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Description__c</fullName>
+    <description>Full content of the element (rich text) as interpreted from the file, images and diagrams included. For Knowledge: the internal knowledge (facts, advisor steps, tools, rules); the customer version is in Customer Facing Content.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Full content of the element as read from the file, including what its images and diagrams show. Knowledge: internal knowledge for users; the customer version is in Customer Facing Content.</inlineHelpText>
+    <label>Description</label>
+    <length>32768</length>
+    <trackTrending>false</trackTrending>
+    <type>Html</type>
+    <visibleLines>20</visibleLines>
+</CustomField>

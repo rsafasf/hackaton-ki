@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Context_Type__c</fullName>
+    <description>The kind of context. Each type is stored in one field of the Knowledge Import Item: Country = Context 1, Channel = Context 2, Customer = Context 3, Product = Context 4, Brand = Context 5.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>The kind of context this value belongs to. The order of the types is fixed: each one fills one Context field on Knowledge elements.</inlineHelpText>
+    <label>Context Type</label>
+    <required>true</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Country</fullName>
+                <default>false</default>
+                <label>Country</label>
+            </value>
+            <value>
+                <fullName>Channel</fullName>
+                <default>false</default>
+                <label>Purchase Channel</label>
+            </value>
+            <value>
+                <fullName>Customer</fullName>
+                <default>false</default>
+                <label>Customer Segment</label>
+            </value>
+            <value>
+                <fullName>Product</fullName>
+                <default>false</default>
+                <label>Product Category</label>
+            </value>
+            <value>
+                <fullName>Brand</fullName>
+                <default>false</default>
+                <label>Brand</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

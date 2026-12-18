@@ -1,0 +1,38 @@
+<template>
+    <template lwc:if={show}>
+        <lightning-card title={L.title} icon-name="standard:location">
+            <template lwc:if={canEdit}>
+                <lightning-button slot="actions" label={L.edit} onclick={handleEdit}></lightning-button>
+            </template>
+            <div class="slds-p-horizontal_medium">
+                <template lwc:if={error}>
+                    <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">{error}</div>
+                </template>
+                <template lwc:if={noValues}>
+                    <p class="slds-text-color_weak">{L.noValues}</p>
+                </template>
+                <template for:each={rows} for:item="row">
+                    <div key={row.key} class="slds-m-bottom_small">
+                        <p class="slds-text-title" title={row.definition}>{row.label}</p>
+                        <template lwc:if={editing}>
+                            <lightning-checkbox-group label={row.label} variant="label-hidden" data-type={row.key} options={row.options} value={row.value} onchange={handleChange}></lightning-checkbox-group>
+                        </template>
+                        <template lwc:else>
+                            <template lwc:if={row.all}>
+                                <span class="slds-text-color_weak">{L.all}</span>
+                            </template>
+                            <template for:each={row.pills} for:item="p">
+                                <lightning-badge key={p.key} label={p.label} title={p.title} class="slds-m-right_xx-small"></lightning-badge>
+                            </template>
+                        </template>
+                    </div>
+                </template>
+                <template lwc:if={editing}>
+                    <p class="slds-text-body_small slds-text-color_weak slds-m-bottom_small">{L.allHint}</p>
+                    <lightning-button label={L.cancel} onclick={handleCancel} disabled={saving}></lightning-button>
+                    <lightning-button class="slds-m-left_x-small" variant="brand" label={L.save} onclick={handleSave} disabled={saving}></lightning-button>
+                </template>
+            </div>
+        </lightning-card>
+    </template>
+</template>

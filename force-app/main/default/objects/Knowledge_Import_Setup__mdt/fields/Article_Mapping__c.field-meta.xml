@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Article_Mapping__c</fullName>
+    <description>How Create Draft Article fills a Knowledge article from a Knowledge Import Item: JSON object { "recordType": article record type developer name (blank = default), "language": article language (blank = org default), "fields": [ { "source": Knowledge Import Item field, "target": article field } ] }. The article object (the org's __kav) is found at run time. Edited on the Knowledge Import Setup tab. Blank = Title from Element Name and Summary from Summary.</description>
+    <externalId>false</externalId>
+    <fieldManageability>SubscriberControlled</fieldManageability>
+    <label>Article Mapping</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>4</visibleLines>
+</CustomField>

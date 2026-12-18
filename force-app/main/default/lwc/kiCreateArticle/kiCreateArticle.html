@@ -1,0 +1,57 @@
+<template>
+    <lightning-quick-action-panel header={L.title}>
+        <template lwc:if={loading}>
+            <div class="slds-is-relative slds-p-around_large"><lightning-spinner alternative-text={L.loading} size="small"></lightning-spinner></div>
+        </template>
+        <template lwc:if={busy}>
+            <lightning-spinner alternative-text={L.working} size="medium"></lightning-spinner>
+        </template>
+
+        <template lwc:if={error}>
+            <div class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">{error}</div>
+        </template>
+        <template lwc:if={blocked}>
+            <p class="slds-m-bottom_small">{blocked}</p>
+        </template>
+
+        <template lwc:if={showForm}>
+            <p class="slds-text-title slds-m-bottom_small">{item.name}</p>
+            <template lwc:if={articleError}>
+                <div class="slds-notify slds-notify_alert slds-alert_warning slds-m-bottom_small" role="alert">{articleError}</div>
+            </template>
+            <template lwc:else>
+                <lightning-input label={L.articleTitle} data-required="true" value={title} max-length="255" onchange={handleTitle} required></lightning-input>
+                <dl class="slds-list_horizontal slds-wrap slds-m-top_small">
+                    <dt class="slds-item_label slds-text-color_weak">{L.articleRecordType}</dt>
+                    <dd class="slds-item_detail">{articleRecordType}</dd>
+                    <dt class="slds-item_label slds-text-color_weak">{L.articleLanguage}</dt>
+                    <dd class="slds-item_detail">{article.language}</dd>
+                </dl>
+                <p class="slds-text-title_caps slds-m-top_small slds-m-bottom_xx-small">{L.articleFields}</p>
+                <ul class="slds-list_dotted">
+                    <template for:each={articleFields} for:item="f">
+                        <li key={f.target}><strong>{f.label}</strong>: {f.value}</li>
+                    </template>
+                </ul>
+                <p class="slds-text-body_small slds-text-color_weak slds-m-top_small">{articleHint}</p>
+            </template>
+        </template>
+
+        <template lwc:if={done}>
+            <div class="slds-notify slds-notify_alert slds-alert_offline slds-theme_success slds-m-bottom_small" role="status">{doneText}</div>
+        </template>
+
+        <div slot="footer">
+            <template lwc:if={done}>
+                <lightning-button label={L.close} onclick={handleCancel}></lightning-button>
+                <lightning-button class="slds-m-left_x-small" variant="brand" label={L.openArticle} onclick={handleOpen}></lightning-button>
+            </template>
+            <template lwc:else>
+                <lightning-button label={L.cancel} onclick={handleCancel}></lightning-button>
+                <template lwc:if={showForm}>
+                    <lightning-button class="slds-m-left_x-small" variant="brand" label={L.createArticle} onclick={handleCreate} disabled={createDisabled}></lightning-button>
+                </template>
+            </template>
+        </div>
+    </lightning-quick-action-panel>
+</template>

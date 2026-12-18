@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Knowledge_Import_Compact</fullName>
+    <fields>Name</fields>
+    <fields>File_Name__c</fields>
+    <fields>Import_Date__c</fields>
+    <fields>Item_Count__c</fields>
+    <fields>Quality_Status__c</fields>
+    <label>Knowledge Import Compact</label>
+</CompactLayout>
